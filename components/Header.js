@@ -152,19 +152,31 @@ export default function Header() {
           </Link>
 
           <div className={styles.topBarRight}>
-            <div className={styles.languageDropdownTop} ref={languageRef}>
-              <button className={styles.languageBtnTop} onClick={toggleLanguageMenu}>
-                {getLanguageLabel(language)}
-                <span className={styles.dropdownArrow}>▼</span>
+            <div className={styles.languageSwitcher}>
+              <button
+                className={`${styles.langBtn} ${language === 'ja' ? styles.langBtnActive : ''}`}
+                onClick={() => handleLanguageChange('ja')}
+              >
+                JP
               </button>
-              {languageMenuOpen && (
-                <div className={styles.languageMenuTop}>
-                  <button onClick={() => handleLanguageChange('ja')}>日本語</button>
-                  <button onClick={() => handleLanguageChange('en')}>English</button>
-                  <button onClick={() => handleLanguageChange('ko')}>한국어</button>
-                  <button onClick={() => handleLanguageChange('zh')}>中文 (简体)</button>
-                </div>
-              )}
+              <button
+                className={`${styles.langBtn} ${language === 'en' ? styles.langBtnActive : ''}`}
+                onClick={() => handleLanguageChange('en')}
+              >
+                EN
+              </button>
+              <button
+                className={`${styles.langBtn} ${language === 'zh' ? styles.langBtnActive : ''}`}
+                onClick={() => handleLanguageChange('zh')}
+              >
+                CN
+              </button>
+              <button
+                className={`${styles.langBtn} ${language === 'ko' ? styles.langBtnActive : ''}`}
+                onClick={() => handleLanguageChange('ko')}
+              >
+                KR
+              </button>
             </div>
             {user ? (
               <button className={styles.logoutIconBtn} onClick={handleLogout}>

@@ -1,9 +1,10 @@
 /* styles/TopView.module.css */
 
-.topview {
-  height: 90vh;
+.heroSection {
+  height: calc(100vh - 100px);
   width: 100%;
-  position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 
@@ -14,6 +15,77 @@
   width: 100%;
   height: 100%;
   z-index: 1;
+}
+
+/* Hero image area */
+.heroImage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.heroImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* 2-column intro section */
+.introSection {
+  flex-shrink: 0;
+  background-color: #fff;
+  padding: 1.5rem 4rem;
+}
+
+.introInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.introLeft {
+  flex-shrink: 0;
+  width: 240px;
+}
+
+.introTitle {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.introRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.introText {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: #555;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* ===== Legacy styles (kept for WebGL if re-enabled) ===== */
+
+.topview {
+  height: 90vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
 }
 
 .contentOverlay {
@@ -74,8 +146,7 @@
   font-weight: 400;
   letter-spacing: 0.02em;
   opacity: 0;
-  /* アニメーションの遅延時間を調整 */
-  animation: fadeInText 1s ease-in 3s forwards; 
+  animation: fadeInText 1s ease-in 3s forwards;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
 }
 
@@ -97,7 +168,42 @@
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
+/* ===== Mobile ===== */
+
 @media (max-width: 768px) {
+  .heroSection {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .heroImage {
+    height: 50vh;
+    flex: none;
+  }
+
+  .introSection {
+    padding: 2rem 1.5rem;
+  }
+
+  .introInner {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .introLeft {
+    width: 100%;
+  }
+
+  .introTitle {
+    font-size: 1.6rem;
+  }
+
+  .introText {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* Legacy mobile styles */
   .topview {
     height: 100vh;
     min-height: 100vh;

@@ -131,6 +131,25 @@ export default function Home() {
     }
   ];
 
+  const youtubeVideos = [
+    {
+      title: '産婦人科医向け"研究の扉" ①細胞培養・抗体・検体管理',
+      id: 'afAyx0EUK14'
+    },
+    {
+      title: '産婦人科医向け"研究の扉" ②タンパク関連実験',
+      id: '0aEPKjIlUn4'
+    },
+    {
+      title: '産婦人科医向け"研究の扉" ③胎盤用いた実験どう進めていくか？',
+      id: 'sXhbUFiSEPs'
+    },
+    {
+      title: '産婦人科医向け"研究の扉" ④筋層One third mystery、胎盤形成、オートファジー',
+      id: '4FakwnXtfMg'
+    }
+  ];
+
   const upcomingConferences = [
     {
       year: '2025',
@@ -178,11 +197,50 @@ export default function Home() {
 
       <div className={styles.container}>
 
-        {/* お知らせと学術刊行雑誌セクション */}
+        {/* YouTube 公式チャンネルセクション */}
+        <section className={styles.youtubeSection}>
+          <div className={styles.youtubeContainer}>
+            <div className={styles.youtubeHeader}>
+              <div className={styles.youtubeTitleWrapper}>
+                <h2 className={styles.youtubeTitle}>YouTube 公式チャンネル</h2>
+                <p className={styles.youtubeTitleEn}>OFFICIAL MOVIE</p>
+              </div>
+              <a
+                href="https://www.youtube.com/@jsir"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.youtubeLink}
+              >
+                YouTube <span className={styles.youtubeLinkIcon}>&#x2197;</span>
+              </a>
+            </div>
+            <div className={styles.youtubeGrid}>
+              {youtubeVideos.map((video, index) => (
+                <a
+                  key={index}
+                  href={`https://www.youtube.com/watch?v=${video.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.youtubeItem}
+                >
+                  <div className={styles.youtubeThumbnailWrapper}>
+                    <img
+                      src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+                      alt={video.title}
+                      className={styles.youtubeThumbnail}
+                    />
+                  </div>
+                  <p className={styles.youtubeItemTitle}>{video.title}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* お知らせセクション */}
         <section className={styles.fullWidthSection}>
           <div className={styles.sectionContainer}>
-            <div className={styles.newsJournalGrid}>
-              {/* お知らせ (2カラム分) */}
+            <div className={styles.newsTwoColumn}>
               <div className={styles.newsColumn}>
                 <div className={styles.sectionTitleWrapper}>
                   <h2 className={styles.sectionTitleLeft}>お知らせ</h2>
@@ -212,149 +270,24 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-
-              {/* 学術刊行雑誌 (1カラム分) */}
-              <div className={styles.journalColumn}>
-                {authChecked && !user && (
-                  <div>
-                    <div className={loginStyles.loginBox} style={{ background: '#f9f9f9', border: '1px solid #e0e0e0', maxWidth: '100%' }}>
-                      <h3 className={loginStyles.title}>会員ログイン</h3>
-                      <div className={loginStyles.methodSelector}>
-                        <button
-                          className={`${loginStyles.methodBtn} ${loginMethod === 'email' ? loginStyles.active : ''}`}
-                          onClick={() => setLoginMethod('email')}
-                        >
-                          メールアドレス
-                        </button>
-                        <button
-                          className={`${loginStyles.methodBtn} ${loginMethod === 'id' ? loginStyles.active : ''}`}
-                          onClick={() => setLoginMethod('id')}
-                        >
-                          ID
-                        </button>
-                      </div>
-                      {loginError && <div className={loginStyles.error}>{loginError}</div>}
-                      {loginMethod === 'email' && (
-                        <form onSubmit={handleEmailLogin} className={loginStyles.form}>
-                          <div className={loginStyles.formGroup}>
-                            <label htmlFor="home-email">メールアドレス</label>
-                            <input
-                              type="email"
-                              id="home-email"
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                              required
-                              placeholder="example@email.com"
-                            />
-                          </div>
-                          <div className={loginStyles.formGroup}>
-                            <label htmlFor="home-password">パスワード</label>
-                            <input
-                              type="password"
-                              id="home-password"
-                              value={password}
-                              onChange={(e) => setPassword(e.target.value)}
-                              required
-                              placeholder="パスワードを入力"
-                            />
-                          </div>
-                          <button type="submit" className={loginStyles.submitBtn} disabled={loginLoading}>
-                            {loginLoading ? 'ログイン中...' : 'ログイン'}
-                          </button>
-                        </form>
-                      )}
-                      {loginMethod === 'id' && (
-                        <form onSubmit={handleEmailLogin} className={loginStyles.form}>
-                          <div className={loginStyles.formGroup}>
-                            <label htmlFor="home-id">会員ID</label>
-                            <input
-                              type="text"
-                              id="home-id"
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                              required
-                              placeholder="会員IDを入力"
-                            />
-                          </div>
-                          <div className={loginStyles.formGroup}>
-                            <label htmlFor="home-id-password">パスワード</label>
-                            <input
-                              type="password"
-                              id="home-id-password"
-                              value={password}
-                              onChange={(e) => setPassword(e.target.value)}
-                              required
-                              placeholder="パスワードを入力"
-                            />
-                          </div>
-                          <button type="submit" className={loginStyles.submitBtn} disabled={loginLoading}>
-                            {loginLoading ? 'ログイン中...' : 'ログイン'}
-                          </button>
-                        </form>
-                      )}
-
-                      <div className={loginStyles.newMemberSection}>
-                        <div className={loginStyles.buttonGroup}>
-                          <button
-                            className={loginStyles.linkBtn}
-                            onClick={() => window.location.href = '/membership/link'}
-                          >
-                            JSIR連携
-                          </button>
-                          <button
-                            className={loginStyles.registerBtn}
-                            onClick={() => window.location.href = '/membership/register'}
-                          >
-                            新規入会
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {authChecked && user && (
-                  <a
-                    href="/pdf/学会誌.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.journalButton}
-                  >
-                    <div className={styles.journalPreviewWrapper}>
-                      <PdfThumbnail
-                        pdfUrl="/pdf/学会誌.pdf"
-                        className={styles.journalThumbnail}
-                      />
-                    </div>
-                  </a>
-                )}
+              <div className={styles.newsPosterColumn}>
+                <a
+                  href="https://egr.biken.osaka-u.ac.jp/jsir40/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.posterLink}
+                >
+                  <PdfThumbnail
+                    pdfUrl="/pdf/40_poster0516.pdf"
+                    className={styles.posterThumbnail}
+                  />
+                </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3カラムリッチボタンセクション */}
-        <section className={styles.section}>
-          <div className={styles.richButtonGrid}>
-            {quickLinks.map((link, index) => (
-              <Link
-                key={index}
-                href={link.href}
-                className={styles.richButton}
-              >
-                <div
-                  className={styles.richButtonBackground}
-                  style={{ backgroundImage: `url(${link.image})` }}
-                ></div>
-                <div className={styles.richButtonContent}>
-                  <h3 className={styles.richButtonTitle}>{link.title}</h3>
-                  <p className={styles.richButtonTitleEn}>{link.titleEn}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
+        {/* 今後の学術集会セクション */}
         <section className={styles.conferencesSection}>
           <div className={styles.conferencesContainer}>
             <div className={styles.conferencesTitleWrapper}>
@@ -398,6 +331,28 @@ export default function Home() {
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* 3カラムリッチボタンセクション */}
+        <section className={styles.section}>
+          <div className={styles.richButtonGrid}>
+            {quickLinks.map((link, index) => (
+              <Link
+                key={index}
+                href={link.href}
+                className={styles.richButton}
+              >
+                <div
+                  className={styles.richButtonBackground}
+                  style={{ backgroundImage: `url(${link.image})` }}
+                ></div>
+                <div className={styles.richButtonContent}>
+                  <h3 className={styles.richButtonTitle}>{link.title}</h3>
+                  <p className={styles.richButtonTitleEn}>{link.titleEn}</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
       </div>

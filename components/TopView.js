@@ -744,29 +744,26 @@ export default function TopView() {
   }, []);
 
   return (
-    <div className={styles.topview}>
-      <div className={styles.webglBackground} ref={mountRef}></div>
-      <div className={styles.contentOverlay}>
-        <div className={styles.leftContent}>
-          <div className={styles.svgContainer}>
-            <svg viewBox="0 0 700 150" className={styles.handwritingSvg}>
-              <text
-                x="0"
-                y="80"
-                className={`${styles.handwritingText} handwriting-text`}
-                stroke="var(--color-white)"
-                strokeWidth="1.5"
-                fill="var(--color-white)"
-              >
-                40年の歴史をこれからも
-              </text>
-            </svg>
+    <div className={styles.heroSection}>
+      {/* WebGL (hidden but preserved) */}
+      <div className={styles.webglBackground} ref={mountRef} style={{ display: 'none' }}></div>
+
+      {/* Hero image */}
+      <div className={styles.heroImage}>
+        <img src="/images/about_pc.png" alt="日本生殖免疫学会" />
+      </div>
+
+      {/* 2-column intro section */}
+      <div className={styles.introSection}>
+        <div className={styles.introInner}>
+          <div className={styles.introLeft}>
+            <h2 className={styles.introTitle}>40年の歴史を<br />これからも</h2>
           </div>
-          <div className={styles.fadeInContainer}>
-            <p className={styles.fadeInText}>
+          <div className={styles.introRight}>
+            <p className={styles.introText}>
               本学会は昭和56年に生殖免疫研究会として発足し、昭和61年からの日本基礎生殖免疫学会の時代を経て、平成3年からは日本生殖免疫学会として40年以上に渡り脈々と受け継がれてまいりました。
             </p>
-            <p className={styles.fadeInText}>
+            <p className={styles.introText}>
               本学会は生殖と免疫といういずれも生物にとって根幹となる生命現象について、それらの相互的な関係をテーマとして基礎から臨床の幅広い内容について学術的な議論の場を提供しています。
             </p>
           </div>
