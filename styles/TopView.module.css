@@ -1,0 +1,150 @@
+/* styles/TopView.module.css */
+
+.topview {
+  height: 90vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.webglBackground {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.contentOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 4rem;
+  pointer-events: none;
+}
+
+.leftContent {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  pointer-events: auto;
+}
+
+.svgContainer {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.handwritingSvg {
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+}
+
+.handwritingText {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 42px;
+  font-weight: 500;
+}
+
+@keyframes fadeInText {
+  to {
+    opacity: 1;
+  }
+}
+
+.fadeInContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fadeInText {
+  color: var(--color-white);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  /* アニメーションの遅延時間を調整 */
+  animation: fadeInText 1s ease-in 3s forwards; 
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.fadeInText:nth-child(2) {
+  animation-delay: 3.5s;
+}
+
+.placeholder {
+  text-align: center;
+  color: var(--color-white);
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.placeholder p {
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .topview {
+    height: 100vh;
+    min-height: 100vh;
+  }
+
+  .webglBackground {
+    width: 100%;
+    height: 100%;
+    top: 0;
+  }
+
+  .contentOverlay {
+    padding: 0;
+    align-items: flex-end;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .leftContent {
+    max-width: 100%;
+    width: 100%;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem 2rem;
+    background: linear-gradient(to top, rgba(0, 5, 16, 0.95), rgba(0, 5, 16, 0.7));
+    margin-top: auto;
+  }
+
+  .svgContainer {
+    margin-bottom: 0.5rem;
+    width: 100%;
+  }
+
+  .handwritingSvg {
+    max-width: 100%;
+  }
+
+  .handwritingText {
+    font-size: 50px;
+  }
+
+  .fadeInText {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .placeholder p {
+    font-size: 1.5rem;
+    padding: 0 1rem;
+  }
+}

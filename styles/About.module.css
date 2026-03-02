@@ -1,0 +1,182 @@
+/* ページ全体のレイアウト */
+.pageLayout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.mainContent {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+}
+
+/* 2カラムのカードグリッド */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+/* 16:9の画像カード */
+.card {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.cardBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.3s ease;
+}
+
+.cardBackground::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  transition: background-color 0.3s ease;
+}
+
+.card:hover .cardBackground::after {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.cardTitle {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  margin: 0 0 0.5rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #ECC440;
+  display: inline-block;
+}
+
+.cardTitleEn {
+  font-size: 1rem;
+  background: linear-gradient(135deg, #FFFA8A 0%, #ECC440 50%, #DDAC17 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0.5rem 0 0 0;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+/* 関連学会リンク */
+.relatedSocietyList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.relatedSocietyItem {
+  margin: 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.relatedSocietyItem:last-child {
+  border-bottom: none;
+}
+
+.relatedSocietyLink {
+  display: block;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: #333;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.relatedSocietyLink:hover {
+  background-color: var(--color-blue);
+  color: white;
+}
+
+.societyName {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.societyNameEn {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.relatedSocietyLink:hover .societyNameEn {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .pageLayout {
+    grid-template-columns: 1fr;
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+
+  .container {
+    padding: 0;
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+    min-height: 200px;
+  }
+
+  .cardTitle {
+    font-size: 1.4rem;
+  }
+
+  .cardTitleEn {
+    font-size: 0.9rem;
+  }
+
+  .relatedSocietyLink {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .societyNameEn {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,254 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 2rem;
+  padding-left: 8rem;
+  padding-top: 8rem;
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.loginBox {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  max-width: 400px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.methodSelector {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.methodBtn {
+  flex: 1;
+  padding: 0.625rem;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  bottom: -2px;
+}
+
+.methodBtn:hover {
+  color: var(--color-primary);
+}
+
+.methodBtn.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.error {
+  background-color: #fee;
+  color: #c33;
+  padding: 0.625rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.formGroup label {
+  font-weight: 600;
+  color: var(--color-text);
+  font-size: 0.8rem;
+}
+
+.formGroup input {
+  padding: 0.625rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  transition: border-color 0.3s ease;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.helpText {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 0.1rem;
+}
+
+.submitBtn {
+  padding: 0.75rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.125rem;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background-color: #5bb8e5;
+}
+
+.submitBtn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.backBtn {
+  padding: 0.625rem;
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.375rem;
+}
+
+.backBtn:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.forgotBtn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: underline;
+  padding: 0.25rem;
+}
+
+.forgotBtn:hover {
+  color: var(--color-primary);
+}
+
+.newMemberSection {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px solid #e0e0e0;
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-direction: row;
+  gap: 0.625rem;
+}
+
+.linkBtn,
+.registerBtn {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid var(--color-primary);
+}
+
+.linkBtn {
+  background-color: white;
+  color: var(--color-primary);
+}
+
+.linkBtn:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.registerBtn {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.registerBtn:hover {
+  background-color: #5bb8e5;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .loginBox {
+    padding: 1.25rem;
+    max-height: 85vh;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .methodBtn {
+    font-size: 0.9rem;
+    padding: 0.875rem;
+  }
+
+  .newMemberSection {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+  }
+}

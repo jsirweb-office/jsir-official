@@ -1,0 +1,475 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.topBar {
+  background-color: var(--color-white);
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+  padding-top: 0;
+}
+
+.topBarContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.5rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 60px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-blue);
+  text-align: left;
+  height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  max-width: 250px;
+}
+
+.topBarRight {
+  position: absolute;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.languageDropdownTop {
+  position: relative;
+}
+
+.languageBtnTop {
+  padding: 0.4rem 0.6rem;
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-primary);
+  font-weight: 500;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 100px;
+  justify-content: space-between;
+}
+
+.languageBtnTop:hover {
+  background-color: rgba(123, 211, 247, 0.1);
+}
+
+.dropdownArrow {
+  font-size: 0.6rem;
+  transition: transform 0.3s ease;
+}
+
+.languageMenuTop {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--color-white);
+  border: 1px solid #ddd;
+  min-width: 100px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1002;
+  margin-top: 0.2rem;
+}
+
+.languageMenuTop button {
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  border: none;
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #eee;
+}
+
+.languageMenuTop button:last-child {
+  border-bottom: none;
+}
+
+.languageMenuTop button:hover {
+  background-color: rgba(123, 211, 247, 0.15);
+}
+
+.loginBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.8rem;
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-primary);
+  font-weight: 500;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.loginBtn:hover {
+  background-color: rgba(123, 211, 247, 0.1);
+}
+
+/* ユーザー情報表示 */
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-primary);
+  padding: 0.3rem 0.6rem;
+}
+
+.userName {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.userName:hover {
+  color: var(--color-primary);
+}
+
+.logoutIconBtn {
+  background: #c62828;
+  border: 1px solid #c62828;
+  color: white;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.logoutIconBtn:hover {
+  background: #b71c1c;
+  border-color: #b71c1c;
+}
+
+.logoutIconBtn .material-symbols-outlined {
+  font-size: 18px;
+  color: white;
+}
+
+.mobileLoginBtn {
+  display: none;
+}
+
+.languageBtnMobile {
+  display: none;
+}
+
+.navBar {
+  background: linear-gradient(120deg, var(--color-primary) 0%, var(--color-primary) 200px, #09f 200px, #09f 100%);
+  width: 100%;
+}
+
+.nav {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 2rem;
+}
+
+.nav > a {
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.nav > a:hover {
+  opacity: 0.8;
+}
+
+.nav a {
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hamburger {
+  display: none;
+}
+
+.languageSwitcherMobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* SP版でロゴ画像を非表示 */
+  .logoImage {
+    display: none !important;
+  }
+
+  .topBarContainer {
+    padding: 0.5rem 1rem 0.5rem 0;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1rem;
+    text-align: left;
+    position: static;
+    margin-right: auto;
+    padding-left: 0.5rem;
+    width: auto;
+    max-width: 200px;
+  }
+
+  .languageDropdownTop {
+    display: none;
+  }
+
+  /* SPでログアウトボタンを非表示 */
+  .logoutIconBtn {
+    display: none !important;
+  }
+
+  .languageDropdownMobile {
+    width: 100%;
+    margin-top: 1rem;
+    border-top: 2px solid var(--color-white);
+    position: relative;
+  }
+
+  .languageBtnMobile {
+    display: flex;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity 0.3s ease;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .languageBtnMobile:hover {
+    opacity: 0.8;
+  }
+
+  .languageMenuMobile {
+    width: 100%;
+    background-color: var(--color-white);
+  }
+
+  .languageMenuMobile button {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    border: none;
+    text-align: left;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #eee;
+  }
+
+  .languageMenuMobile button:last-child {
+    border-bottom: none;
+  }
+
+  .languageMenuMobile button:hover {
+    background-color: rgba(123, 211, 247, 0.1);
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 1001;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-blue);
+    transition: all 0.3s ease;
+    display: block;
+  }
+
+  .hamburger span.open:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger span.open:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger span.open:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1002;
+  }
+
+  .topBar {
+    position: relative;
+    z-index: 1003;
+    background-color: var(--color-white);
+  }
+
+  .navBar {
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background: #ffffff !important;
+    transition: right 0.3s ease;
+    z-index: 1001;
+    overflow-y: auto;
+  }
+
+  .navBar.navOpen {
+    right: 0;
+  }
+
+  .nav {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    min-height: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .navOpen {
+    display: flex;
+  }
+
+  .mobileNavLink {
+    color: var(--color-text) !important;
+    padding: 1.2rem 2rem !important;
+    border-bottom: 1px solid #ddd !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    display: block !important;
+    text-align: center !important;
+    margin: 0 !important;
+  }
+
+  .mobileNavLink:hover {
+    opacity: 1 !important;
+    background-color: #f5f5f5 !important;
+  }
+
+  .loginBtn {
+    display: none !important;
+  }
+
+  .mobileLoginBtn {
+    color: var(--color-text) !important;
+    padding: 1.2rem 2rem !important;
+    border: none !important;
+    border-bottom: 1px solid #ddd !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin: 0 !important;
+    background-color: transparent !important;
+    cursor: pointer;
+  }
+
+  .mobileLoginBtn:hover {
+    opacity: 1 !important;
+    background-color: #f5f5f5 !important;
+  }
+
+  .languageSwitcherMobile {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    border-top: 1px solid #ddd;
+  }
+
+  .languageBtn {
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    min-width: 50px;
+  }
+
+  .languageBtn:hover {
+    background-color: #f5f5f5;
+    border-color: var(--color-primary);
+  }
+
+  .languageBtn.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+  }
+}

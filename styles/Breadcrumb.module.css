@@ -1,0 +1,42 @@
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+  color: #666;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.breadcrumbWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.breadcrumbSeparator {
+  color: #999;
+  font-size: 0.8rem;
+}
+
+.breadcrumbItem {
+  color: var(--color-blue);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.breadcrumbItem:hover {
+  opacity: 0.7;
+}
+
+.breadcrumbCurrent {
+  color: #333;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .breadcrumb {
+    font-size: 0.85rem;
+    padding: 0.8rem 0;
+  }
+}

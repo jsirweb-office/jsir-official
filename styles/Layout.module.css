@@ -1,0 +1,10 @@
+.main {
+  /* PC版: ヘッダーの高さ分のパディングを追加 */
+  padding-top: 0;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding-top: 60px;
+  }
+}

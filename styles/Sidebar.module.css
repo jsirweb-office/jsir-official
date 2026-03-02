@@ -1,0 +1,281 @@
+.sidebar {
+  width: 100%;
+  margin-top: 0;
+}
+
+.section {
+  background-color: #f9f9f9;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 4px;
+}
+
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-blue);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-blue);
+}
+
+/* サブナビゲーション */
+.navList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navItem {
+  margin-bottom: 0.5rem;
+}
+
+.navLink {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  text-decoration: none;
+  background-color: white;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.navLink:hover {
+  background-color: rgba(0, 153, 255, 0.1);
+  border-left-color: var(--color-blue);
+}
+
+.navLink.active {
+  background-color: var(--color-blue);
+  color: white;
+  font-weight: bold;
+  border-left-color: #003d82;
+}
+
+/* 最新ニュース */
+.newsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.newsItem {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.newsItem:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.newsLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: opacity 0.2s;
+}
+
+.newsLink:hover {
+  opacity: 0.7;
+}
+
+.newsDate {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-blue);
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+.newsTitle {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.moreLink {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--color-blue);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.moreLink:hover {
+  opacity: 0.7;
+}
+
+/* 学術集会情報 */
+.conferenceList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.conferenceItem {
+  padding: 1rem;
+  background-color: white;
+}
+
+.conferenceNumber {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--color-blue);
+  margin-bottom: 0.5rem;
+}
+
+.conferenceTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0.3rem 0 0.5rem 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.conferenceInfo {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0.3rem 0;
+  line-height: 1.5;
+}
+
+.conferenceLink {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--color-blue);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: opacity 0.2s;
+}
+
+.conferenceLink:hover {
+  opacity: 0.7;
+}
+
+/* 関連学会リンク */
+.relatedSocietyList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.relatedSocietyItem {
+  margin: 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.relatedSocietyItem:last-child {
+  border-bottom: none;
+}
+
+.relatedSocietyLink {
+  display: block;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: #333;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.relatedSocietyLink:hover {
+  background-color: var(--color-blue);
+  color: white;
+}
+
+.relatedSocietyLink.active {
+  background-color: var(--color-blue);
+  color: white;
+  font-weight: bold;
+}
+
+.societyName {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.societyNameEn {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.relatedSocietyLink:hover .societyNameEn {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    margin-top: 3rem;
+  }
+
+  .section {
+    padding: 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.1rem;
+  }
+
+  .navLink {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .newsDate {
+    font-size: 0.75rem;
+  }
+
+  .newsTitle {
+    font-size: 0.85rem;
+  }
+
+  .conferenceList {
+    gap: 1rem;
+  }
+
+  .conferenceItem {
+    padding: 0.8rem;
+  }
+
+  .conferenceYear {
+    font-size: 1.3rem;
+  }
+
+  .conferenceNumber {
+    font-size: 0.85rem;
+  }
+
+  .conferenceTitle {
+    font-size: 0.9rem;
+  }
+
+  .conferenceInfo {
+    font-size: 0.8rem;
+  }
+
+  .conferenceLink {
+    font-size: 0.8rem;
+  }
+
+  .relatedSocietyLink {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .societyNameEn {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,622 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.section {
+  margin-bottom: 4rem;
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  color: var(--color-blue);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.content {
+  line-height: 1.8;
+}
+
+.content p {
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-primary);
+  padding: 2rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  color: var(--color-blue);
+  margin-bottom: 1rem;
+}
+
+.card:hover h3 {
+  color: var(--color-white);
+}
+
+.card p {
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.card:hover p {
+  color: var(--color-white);
+}
+
+/* 全幅セクション */
+.fullWidthSection {
+  background-color: white;
+  padding: 4rem 0;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+}
+
+.sectionContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sectionTitleWrapper {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.sectionTitleLeft {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 0.5rem 0;
+  text-align: left;
+}
+
+.sectionTitleCenter {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+}
+
+.sectionTitleLine {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-blue);
+  margin: 0 0 0.5rem 0;
+}
+
+.sectionTitleEn {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.newsList {
+  list-style: none;
+  padding: 0;
+  padding: 2rem;
+}
+
+.newsItem {
+  width: 100%;
+}
+
+.newsItemLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  padding: 1rem 0;
+}
+
+.newsItemContent {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.newsDate {
+  color: var(--color-blue);
+  font-weight: bold;
+  min-width: 100px;
+  font-size: 0.9rem;
+}
+
+.newsCategory {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--color-blue);
+  color: white;
+  border-radius: 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+  min-width: 150px;
+  text-align: center;
+}
+
+.newsItemTitle {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--color-text);
+  margin: 0;
+  cursor: pointer;
+  transition: color 0.2s;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.newsItemLink:hover .newsItemTitle {
+  color: var(--color-blue);
+}
+
+.newsDivider {
+  border-bottom: 1px solid #ccc;
+}
+
+/* リッチボタングリッド */
+.richButtonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.richButton {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.richButtonBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.3s ease;
+}
+
+.richButtonBackground::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  transition: background-color 0.3s ease;
+}
+
+.richButton:hover .richButtonBackground::after {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.richButtonContent {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.richButtonTitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  margin: 0 0 0.5rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #ECC440;
+  display: inline-block;
+}
+
+.richButtonTitleEn {
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, #FFFA8A 0%, #ECC440 50%, #DDAC17 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0.5rem 0 0 0;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+/* お知らせと学術刊行雑誌の2カラムレイアウト */
+.newsJournalGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.newsColumn {
+  width: 100%;
+}
+
+.journalColumn {
+  width: 100%;
+  padding-top: 3rem;
+}
+
+/* 学術刊行雑誌 */
+.journalButton {
+  display: block;
+  width: 100%;
+  background-color: white;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.journalPreviewWrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1.414;
+  overflow: hidden;
+  background-color: white;
+}
+
+.journalThumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+@media (max-width: 768px) {
+  .container {
+    padding: 2rem 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 全幅セクション */
+  .fullWidthSection {
+    padding: 3rem 0;
+    background-color: transparent;
+  }
+
+  .sectionContainer {
+    padding: 0 1rem;
+  }
+
+  .sectionTitleLeft,
+  .sectionTitleCenter {
+    font-size: 1.5rem;
+  }
+
+  .sectionTitleEn {
+    font-size: 0.9rem;
+  }
+
+  /* お知らせと学術刊行雑誌の2カラムレイアウト */
+  .newsJournalGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* ニュースリスト */
+  .newsList {
+    padding: 1rem;
+  }
+
+  .newsItemContent {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .newsDate {
+    min-width: auto;
+    font-size: 0.85rem;
+  }
+
+  .newsCategory {
+    min-width: auto;
+    width: fit-content;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .newsItemTitle {
+    font-size: 0.95rem;
+    width: 100%;
+  }
+
+  /* リッチボタン */
+  .richButtonGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .richButton {
+    padding: 2rem 1.5rem;
+    min-height: 150px;
+  }
+
+  .richButtonTitle {
+    font-size: 1.3rem;
+  }
+
+  .richButtonDescription {
+    font-size: 0.9rem;
+  }
+
+  /* 学術刊行雑誌 */
+  .journalButton {
+    max-width: 100%;
+  }
+
+  .journalPreviewWrapper {
+    width: 70%;
+    max-width: 70%;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .newsList {
+    padding: 0;
+  }
+
+  .journalViewText {
+    font-size: 1.2rem;
+  }
+}
+
+/* 今後の学術集会セクション */
+.conferencesSection {
+  background-color: #f5f5f5;
+  padding: 4rem 0;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+}
+
+.conferencesContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.conferencesTitleWrapper {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.conferencesTitle {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 0.5rem 0;
+}
+
+.conferencesTitleLine {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-blue);
+  margin: 0 auto 0.5rem auto;
+}
+
+.conferencesTitleEn {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+  font-weight: 400;
+}
+
+.conferencesList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.conferenceCard {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background-color: white;
+  padding: 2rem 2.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+  margin-left: calc(var(--stagger-index) * 3rem);
+  clip-path: polygon(2% 0, 100% 0, 98% 100%, 0% 100%);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.conferenceCard.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.conferenceImageWrapper {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 450px;
+  overflow: hidden;
+}
+
+.conferenceImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%);
+}
+
+.conferenceCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(0, 153, 255, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  clip-path: polygon(2% 0, 100% 0, 98% 100%, 0% 100%);
+}
+
+.conferenceCard.visible:hover {
+  transform: translateX(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.conferenceCard:hover::before {
+  opacity: 1;
+}
+
+.conferenceYear {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--color-blue);
+  min-width: 120px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.conferenceDetails {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.conferenceHeader {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.conferencePresident {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
+}
+
+.conferenceAffiliation {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container > section:nth-child(1) {
+    order: 1;
+  }
+
+  .container > section:nth-child(2) {
+    order: 3;
+  }
+
+  .container > section:nth-child(3) {
+    order: 4;
+  }
+
+  .container > section:nth-child(4) {
+    order: 2;
+  }
+
+  .conferencesSection {
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    width: 100vw;
+    padding: 3rem 0;
+  }
+
+  .conferencesContainer {
+    padding: 0 1rem;
+  }
+
+  .conferencesTitleWrapper {
+    margin-bottom: 2rem;
+  }
+
+  .conferencesTitle {
+    font-size: 1.5rem;
+  }
+
+  .conferencesTitleEn {
+    font-size: 0.9rem;
+  }
+
+  .conferencesList {
+    gap: 1.5rem;
+  }
+
+  .conferenceCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    margin-left: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 0% 100%);
+  }
+
+  .conferenceImageWrapper {
+    display: none;
+  }
+
+  .conferenceCard::before {
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 0% 100%);
+  }
+
+  .conferenceYear {
+    font-size: 2rem;
+    min-width: auto;
+  }
+
+  .conferenceHeader {
+    font-size: 1rem;
+  }
+
+  .conferencePresident {
+    font-size: 0.9rem;
+  }
+
+  .conferenceAffiliation {
+    font-size: 0.8rem;
+  }
+}
